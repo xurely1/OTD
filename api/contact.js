@@ -22,10 +22,12 @@ module.exports = async (req, res) => {
 
   const key = process.env.RESEND_API_KEY;
   if (!key) return res.status(500).json({ error: "Email service is not configured." });
-  const to = process.env.CONTACT_TO || "product@oneteam.digital";
+  const to = "product@oneteam.digital";
   const from = process.env.CONTACT_FROM || "OTD Website <onboarding@resend.dev>";
 
-  const r = await fetch("https://api.resend.com/emails", {
+  let r;
+  try {
+    r = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: "Bearer " + key, "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -36,7 +38,11 @@ module.exports = async (req, res) => {
       text: "Name: " + first + " " + last + "\nEmail: " + email + "\n\n" + msg,
       html: "<p><b>Name:</b> " + esc(first + " " + last) + "<br><b>Email:</b> " + esc(email) + "</p><p>" + esc(msg).replace(/\n/g, "<br>") + "</p>",
     }),
-  });
+    });
+  } catch (err) {
+    console.error("Resend request failed", err);
+    return res.status(502).json({ error: "Email service is temporarily unavailable." });
+  }
   if (!r.ok) {
     console.error("Resend error", r.status, await r.text());
     return res.status(502).json({ error: "Could not send the message." });
