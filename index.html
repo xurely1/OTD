@@ -171,12 +171,14 @@ footer{background:var(--dk);color:var(--dkm);border-top:1px solid var(--dkl);pad
 .prose ol{padding-left:24px}
 .prose li{margin:8px 0}
 .prose a{text-decoration:underline}
+#clients{background:#607d86;color:#fff}
+#clients .head h2{color:#fff}
 .logos{display:block;overflow:hidden;position:relative;width:100%;mask-image:linear-gradient(to right,transparent,black 5%,black 95%,transparent);-webkit-mask-image:linear-gradient(to right,transparent,black 5%,black 95%,transparent)}
 .logos-track{display:flex;align-items:center;gap:28px;width:max-content;animation:client-marquee 38s linear infinite;will-change:transform}
 .logos-track a{display:flex;align-items:center;justify-content:center;flex:0 0 auto;min-height:68px;min-width:150px;padding:6px 12px;text-decoration:none}
-.logos-track img{height:46px;width:auto;max-width:180px;object-fit:contain;background:transparent;padding:0;border-radius:0;opacity:.82;transition:opacity .25s ease,transform .25s ease}.logos-track a:hover img{opacity:1;transform:scale(1.04)}
-.client-wordmark{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:10px 18px;border:0;border-radius:0;background:transparent;color:var(--muted);font-weight:600;font-size:14px;letter-spacing:-.02em;white-space:nowrap;opacity:.82;transition:opacity .25s ease,color .25s ease}
-.logos-track a:hover .client-wordmark{opacity:1;color:var(--ink)}
+.logos-track img{height:46px;width:auto;max-width:180px;object-fit:contain;background:transparent;padding:0;border-radius:0;filter:brightness(0) invert(1);opacity:1;transition:opacity .25s ease,transform .25s ease}.logos-track a:hover img{opacity:.82;transform:scale(1.04)}
+.client-wordmark{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:10px 18px;border:0;border-radius:0;background:transparent;color:#fff;font-weight:600;font-size:14px;letter-spacing:-.02em;white-space:nowrap;opacity:1;transition:opacity .25s ease}
+.logos-track a:hover .client-wordmark{opacity:.82}
 .logos:hover .logos-track{animation-play-state:paused}
 @keyframes client-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.logos-track{animation:none;transform:none}.logos{overflow-x:auto;mask-image:none;-webkit-mask-image:none}}
