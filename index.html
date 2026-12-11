@@ -172,7 +172,7 @@ footer{background:var(--dk);color:var(--dkm);border-top:1px solid var(--dkl);pad
 .prose li{margin:8px 0}
 .prose a{text-decoration:underline}
 .logos{display:flex;flex-wrap:wrap;gap:20px 28px;align-items:center}
-.logos img{height:40px;width:auto;max-width:160px;object-fit:contain;background:#fff;padding:8px 14px;border-radius:12px}
+.logos img{height:40px;width:auto;max-width:160px;object-fit:contain;background:#fff;padding:8px 14px;border-radius:12px}.logos a{display:flex;align-items:center;justify-content:center;min-height:56px;text-decoration:none}.client-wordmark{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 16px;border:1px solid #e5ecec;border-radius:12px;background:#fff;color:#18353f;font-weight:700;font-size:14px;letter-spacing:-.02em}
 .hg{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:end}
 .hg h1{font-size:clamp(38px,5.2vw,78px);max-width:12ch}
 .art svg{display:block;width:100%;height:auto}
@@ -553,14 +553,26 @@ footer{background:var(--dk);color:var(--dkm);border-top:1px solid var(--dkl);pad
 <script>
 var CONTACT_EMAIL="product@oneteam.digital";
 /* Add client logos here, for example {name:"Client name",src:"data:image/svg+xml;base64,..."} */
-var LOGOS=[];
+var LOGOS=[
+{name:"Rainbow Hospitals",src:"https://www.rainbowhospitals.in/assets/images/rainbow-logo.svg",href:"https://www.rainbowhospitals.in/"},
+{name:"Star Hospitals",src:"https://starhospitalsuat.s3.amazonaws.com/ujvabylMydyA9er4aLzgR2bR5FJdEJHJaNAal6PM.webp",href:"https://starhospitals.in/"},
+{name:"Malla Reddy Narayana Health",text:true,href:"https://www.narayanahealth.org/"},
+{name:"Renova KIMS Hospitals",src:"https://renovahospitals.com/build/assets/new-logo-DZkTr7M-.svg",href:"https://renovahospitals.com/"},
+{name:"Zoi Hospitals",src:"https://www.zoihospitals.com/wp-content/uploads/2025/11/zoilogo.png",href:"https://www.zoihospitals.com/"},
+{name:"Bangalore Hospitals",src:"https://bangalorehospitals.in/wp-content/uploads/2025/08/download-22.webp",href:"https://bangalorehospitals.in/"},
+{name:"Fernandez Hospital",src:"https://www.fernandezhospital.com/build/assets/svg/desktoplogo-1RRA02oz.svg",href:"https://www.fernandezhospital.com/"},
+{name:"Aparna Constructions",src:"https://d2tdzhum1kggza.cloudfront.net/website/aparna-logo.svg",href:"https://www.aparnaconstructions.com/"},
+{name:"Brightday Florals",src:"https://brightday.co.in/logo.png",href:"https://brightday.co.in/"},
+{name:"Xurely",text:true,href:"https://www.xurely.co/"},
+{name:"NueBloom",text:true,href:"https://nuebloom.ai/"}
+];
 function $(i){return document.getElementById(i)}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
 function qa(s){return [].slice.call(document.querySelectorAll(s))}
 var hd=$("hd");
 function shut(){hd.classList.add("shut");setTimeout(function(){hd.classList.remove("shut")},700);var m=document.querySelector(".mm");if(m)m.open=false}
 /* clients */
-if(LOGOS.length){var lg=$("logos");LOGOS.forEach(function(l){var im=document.createElement("img");im.src=l.src;im.alt=l.name+" logo";im.loading="lazy";im.height=40;lg.appendChild(im)});$("clients").hidden=false}
+if(LOGOS.length){var lg=$("logos");LOGOS.forEach(function(l){var a=document.createElement("a");a.href=l.href;a.target="_blank";a.rel="noopener noreferrer";a.setAttribute("aria-label",l.name+" website");if(l.src){var im=document.createElement("img");im.src=l.src;im.alt=l.name+" logo";im.loading="lazy";im.height=40;a.appendChild(im)}else{var w=el("span","client-wordmark",l.name);a.appendChild(w)}lg.appendChild(a)});$("clients").hidden=false}
 /* services */
 function showP(k){qa(".pc").forEach(function(b){b.setAttribute("aria-selected",b.dataset.k===k)});qa("[data-pl]").forEach(function(p){p.hidden=p.dataset.pl!==k})}
 qa(".pc").forEach(function(b){b.onclick=function(){showP(b.dataset.k)}});
