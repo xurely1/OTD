@@ -734,7 +734,7 @@ function route(){
   var h=location.hash.slice(1),v=null;
   views.forEach(function(x){if(x.dataset.route===h)v=x});
   if(!v)v=$("v-home");
-  views.forEach(function(x){x.hidden=x!==v;var heading=x.querySelector("h1,h2");if(heading){heading.tagName.toLowerCase()==="h1"?null:null;}});
+  views.forEach(function(x){x.hidden=x!==v;if(x.id!=="v-home"){var heading=x.querySelector("h1,h2");if(heading){var wanted=x===v?"H1":"H2";if(heading.tagName!==wanted){var replacement=document.createElement(wanted.toLowerCase());replacement.innerHTML=heading.innerHTML;heading.replaceWith(replacement);}}}});
   activePageTitle=v.dataset.title;
   document.title=activePageTitle;
   setMeta('meta[name="description"]',v.dataset.desc);
