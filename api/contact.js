@@ -22,7 +22,7 @@ module.exports = async (req, res) => {
 
   const key = process.env.RESEND_API_KEY;
   if (!key) return res.status(500).json({ error: "Email service is not configured." });
-  const to = "product@oneteam.digital";
+  // Temporary Resend testing recipient. Switch CONTACT_TO to product@oneteam.digital after verifying oneteam.digital in Resend.\n  const to = process.env.CONTACT_TO || "hello@sutohealth.com";
   const from = process.env.CONTACT_FROM || "OTD Website <onboarding@resend.dev>";
 
   let r;
