@@ -182,6 +182,25 @@ footer{background:var(--dk);color:var(--dkm);border-top:1px solid var(--dkl);pad
 .logos:hover .logos-track{animation-play-state:paused}
 @keyframes client-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.logos-track{animation:none;transform:none}.logos{overflow-x:auto;mask-image:none;-webkit-mask-image:none}}
+/* client and venture showcase */
+#clients.showcase{background:var(--surface);color:var(--ink);padding:88px 0}
+#clients.showcase .head h2{color:var(--ink);max-width:18ch}
+#clients .head>p:not(.eyebrow){max-width:58ch}
+.eyebrow{font-size:12px;letter-spacing:.16em;font-weight:600;color:var(--dkl);margin:0 0 14px}
+.showcase-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.showcase-card{min-width:0;min-height:112px;padding:18px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;text-decoration:none;background:var(--bg);border:1px solid var(--line);border-radius:16px;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.showcase-card:hover{transform:translateY(-3px);border-color:#91afb6;box-shadow:0 12px 28px rgba(24,53,63,.08)}
+.showcase-card img{display:block;width:auto;max-width:100%;height:42px;object-fit:contain;filter:grayscale(1);opacity:.82}
+.showcase-name{font-size:13px;line-height:1.35;font-weight:500;color:var(--ink)}
+.venture-heading{margin:68px 0 22px;padding-top:34px;border-top:1px solid var(--line)}
+.venture-heading h3{font-size:clamp(24px,3vw,34px);font-weight:300;letter-spacing:-.02em}
+.venture-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.venture-card{min-height:124px;gap:10px}
+.venture-card img{height:38px;filter:none;opacity:1}
+.venture-card .showcase-name{font-size:15px;font-weight:600}
+@media(max-width:900px){.showcase-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.venture-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){#clients.showcase{padding:64px 0}.showcase-grid,.venture-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.showcase-card{min-height:104px;padding:14px 10px}.showcase-card img{height:34px}.venture-heading{margin-top:48px}}
+@media(prefers-reduced-motion:reduce){.showcase-card{transition:none}.showcase-card:hover{transform:none}}
 .hg{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:end}
 .hg h1{font-size:clamp(38px,5.2vw,78px);max-width:12ch}
 .art svg{display:block;width:100%;height:auto}
@@ -313,7 +332,14 @@ footer{background:var(--dk);color:var(--dkm);border-top:1px solid var(--dkl);pad
     </div>
   </section>
 
-  <section id="clients" class="surf" hidden><div class="wrap"><div class="head"><h2>Clients we’ve worked with</h2></div><div class="logos" id="logos"></div></div></section>
+  <section id="clients" class="surf showcase" hidden>
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">CLIENTS & PARTNERS</p><h2>Trusted by teams building what’s next.</h2><p class="mut">Organisations we’ve supported across healthcare, infrastructure and consumer businesses.</p></div>
+    <div class="showcase-grid" id="client-grid" aria-label="Clients and partners"></div>
+    <div class="venture-heading"><p class="eyebrow">THE ONETEAM ECOSYSTEM</p><h3>Products and ventures built with our team.</h3></div>
+    <div class="showcase-grid venture-grid" id="venture-grid" aria-label="OneTeam products and ventures"></div>
+  </div>
+</section>
 
   <section id="why">
     <div class="wrap why">
@@ -586,8 +612,28 @@ function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.tex
 function qa(s){return [].slice.call(document.querySelectorAll(s))}
 var hd=$("hd");
 function shut(){hd.classList.add("shut");setTimeout(function(){hd.classList.remove("shut")},700);var m=document.querySelector(".mm");if(m)m.open=false}
-/* clients */
-if(LOGOS.length){var lg=$("logos"),track=el("div","logos-track");track.setAttribute("aria-label","Client logos");LOGOS.forEach(function(l){var a=document.createElement(l.href?"a":"div");if(l.href){a.href=l.href;a.target="_blank";a.rel="noopener noreferrer";a.setAttribute("aria-label",l.name+" website")}if(l.src){var im=document.createElement("img");im.src=l.src;im.alt=l.name+" logo";im.loading="lazy";im.height=40;a.appendChild(im);if(l.label){var w=el("span","client-wordmark",l.label);a.appendChild(w)}}else{var w=el("span","client-wordmark",l.name);a.appendChild(w)}track.appendChild(a)});var originals=[].slice.call(track.children);originals.forEach(function(a){var c=a.cloneNode(true);c.setAttribute("aria-hidden","true");if(c.tagName==="A"){c.removeAttribute("href");c.removeAttribute("target");c.removeAttribute("aria-label")}track.appendChild(c)});lg.appendChild(track);$("clients").hidden=false}
+/* client and venture showcase */
+(function(){
+  var ownNames=["Brightday Florals","Xurely","NueBloom","SutoWellness","SutoHealth","GalaHub","Vedic Varadhi"];
+  var clients=LOGOS.filter(function(l){return ownNames.indexOf(l.name)<0});
+  var ventures=LOGOS.filter(function(l){return ownNames.indexOf(l.name)>-1});
+  function render(items,target,kind){
+    var root=$(target); if(!root)return;
+    items.forEach(function(l){
+      var a=document.createElement(l.href?"a":"div");
+      a.className="showcase-card "+kind;
+      if(l.href){a.href=l.href;a.target="_blank";a.rel="noopener noreferrer";a.setAttribute("aria-label",l.name+" website")}
+      if(l.src){
+        var im=document.createElement("img");im.src=l.src;im.alt=l.name+" logo";im.loading="lazy";im.decoding="async";a.appendChild(im);
+      }
+      var label=el("span","showcase-name",l.label||l.name);a.appendChild(label);
+      root.appendChild(a);
+    });
+  }
+  render(clients,"client-grid","client-card");
+  render(ventures,"venture-grid","venture-card");
+  $("clients").hidden=false;
+})();
 /* services */
 function showP(k){qa(".pc").forEach(function(b){b.setAttribute("aria-selected",b.dataset.k===k)});qa("[data-pl]").forEach(function(p){p.hidden=p.dataset.pl!==k})}
 qa(".pc").forEach(function(b){b.onclick=function(){showP(b.dataset.k)}});
