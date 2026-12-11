@@ -574,12 +574,12 @@ var LOGOS=[
 {name:"Fernandez Hospital",src:"https://www.fernandezhospital.com/build/assets/svg/desktoplogo-1RRA02oz.svg",href:"https://www.fernandezhospital.com/"},
 {name:"Aparna Constructions",src:"https://d2tdzhum1kggza.cloudfront.net/website/aparna-logo.svg",href:"https://www.aparnaconstructions.com/"},
 {name:"Brightday Florals",src:"https://brightday.co.in/logo.png",href:"https://brightday.co.in/"},
-{name:"Xurely",text:true,href:"https://www.xurely.co/"},
+{name:"Xurely",src:"https://xurely.co/favicon.svg",label:"Xurely",href:"https://xurely.co/"},
 {name:"NueBloom",text:true},
-{name:"SutoWellness",text:true,href:"https://sutowellness.com/"},
-{name:"SutoHealth",text:true,href:"https://sutohealth.com/"},
-{name:"GalaHub",text:true,href:"https://galahub.com/"},
-{name:"Vedic Varadhi",text:true,href:"https://www.vedicvaradhi.com/"}
+{name:"SutoWellness",src:"data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='15' cy='20' r='11' fill='%236A2E8C'/%3E%3Ccircle cx='25' cy='20' r='11' fill='%23D4532A'/%3E%3C/svg%3E",label:"SutoWellness",href:"https://sutowellness.com/"},
+{name:"SutoHealth",src:"https://sutohealth.com/sutohealth-mark.webp",label:"SutoHealth",href:"https://sutohealth.com/"},
+{name:"GalaHub",src:"https://galahub.co.in/__l5e/assets-v1/af2cd0e1-7322-475d-ac25-2349aa197b47/galahub-logo-full.png",href:"https://galahub.co.in/"},
+{name:"Vedic Varadhi",src:"https://www.vedicvaradhi.com/images/site/logo-reference.png",href:"https://www.vedicvaradhi.com/"}
 ];
 function $(i){return document.getElementById(i)}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
@@ -587,7 +587,7 @@ function qa(s){return [].slice.call(document.querySelectorAll(s))}
 var hd=$("hd");
 function shut(){hd.classList.add("shut");setTimeout(function(){hd.classList.remove("shut")},700);var m=document.querySelector(".mm");if(m)m.open=false}
 /* clients */
-if(LOGOS.length){var lg=$("logos"),track=el("div","logos-track");track.setAttribute("aria-label","Client logos");LOGOS.forEach(function(l){var a=document.createElement(l.href?"a":"div");if(l.href){a.href=l.href;a.target="_blank";a.rel="noopener noreferrer";a.setAttribute("aria-label",l.name+" website")}if(l.src){var im=document.createElement("img");im.src=l.src;im.alt=l.name+" logo";im.loading="lazy";im.height=40;a.appendChild(im)}else{var w=el("span","client-wordmark",l.name);a.appendChild(w)}track.appendChild(a)});var originals=[].slice.call(track.children);originals.forEach(function(a){var c=a.cloneNode(true);c.setAttribute("aria-hidden","true");if(c.tagName==="A"){c.removeAttribute("href");c.removeAttribute("target");c.removeAttribute("aria-label")}track.appendChild(c)});lg.appendChild(track);$("clients").hidden=false}
+if(LOGOS.length){var lg=$("logos"),track=el("div","logos-track");track.setAttribute("aria-label","Client logos");LOGOS.forEach(function(l){var a=document.createElement(l.href?"a":"div");if(l.href){a.href=l.href;a.target="_blank";a.rel="noopener noreferrer";a.setAttribute("aria-label",l.name+" website")}if(l.src){var im=document.createElement("img");im.src=l.src;im.alt=l.name+" logo";im.loading="lazy";im.height=40;a.appendChild(im);if(l.label){var w=el("span","client-wordmark",l.label);a.appendChild(w)}}else{var w=el("span","client-wordmark",l.name);a.appendChild(w)}track.appendChild(a)});var originals=[].slice.call(track.children);originals.forEach(function(a){var c=a.cloneNode(true);c.setAttribute("aria-hidden","true");if(c.tagName==="A"){c.removeAttribute("href");c.removeAttribute("target");c.removeAttribute("aria-label")}track.appendChild(c)});lg.appendChild(track);$("clients").hidden=false}
 /* services */
 function showP(k){qa(".pc").forEach(function(b){b.setAttribute("aria-selected",b.dataset.k===k)});qa("[data-pl]").forEach(function(p){p.hidden=p.dataset.pl!==k})}
 qa(".pc").forEach(function(b){b.onclick=function(){showP(b.dataset.k)}});
