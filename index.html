@@ -174,8 +174,9 @@ footer{background:var(--dk);color:var(--dkm);border-top:1px solid var(--dkl);pad
 .logos{display:block;overflow:hidden;position:relative;width:100%;mask-image:linear-gradient(to right,transparent,black 5%,black 95%,transparent);-webkit-mask-image:linear-gradient(to right,transparent,black 5%,black 95%,transparent)}
 .logos-track{display:flex;align-items:center;gap:28px;width:max-content;animation:client-marquee 38s linear infinite;will-change:transform}
 .logos-track a{display:flex;align-items:center;justify-content:center;flex:0 0 auto;min-height:68px;min-width:150px;padding:6px 12px;text-decoration:none}
-.logos-track img{height:42px;width:auto;max-width:170px;object-fit:contain;background:#fff;padding:7px 12px;border-radius:12px}
-.client-wordmark{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:10px 18px;border:1px solid #e5ecec;border-radius:12px;background:#fff;color:#18353f;font-weight:700;font-size:14px;letter-spacing:-.02em;white-space:nowrap}
+.logos-track img{height:46px;width:auto;max-width:180px;object-fit:contain;background:transparent;padding:0;border-radius:0;opacity:.82;transition:opacity .25s ease,transform .25s ease}.logos-track a:hover img{opacity:1;transform:scale(1.04)}
+.client-wordmark{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:10px 18px;border:0;border-radius:0;background:transparent;color:var(--muted);font-weight:600;font-size:14px;letter-spacing:-.02em;white-space:nowrap;opacity:.82;transition:opacity .25s ease,color .25s ease}
+.logos-track a:hover .client-wordmark{opacity:1;color:var(--ink)}
 .logos:hover .logos-track{animation-play-state:paused}
 @keyframes client-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.logos-track{animation:none;transform:none}.logos{overflow-x:auto;mask-image:none;-webkit-mask-image:none}}
@@ -561,6 +562,8 @@ var CONTACT_EMAIL="product@oneteam.digital";
 /* Add client logos here, for example {name:"Client name",src:"data:image/svg+xml;base64,..."} */
 var LOGOS=[
 {name:"Rainbow Hospitals",src:"https://www.rainbowhospitals.in/images/rainbow-logo-2.svg",href:"https://www.rainbowhospitals.in/"},
+{name:"Ankura Hospitals",src:"https://www.ankurahospitals.com/build/assets/Ankura-Logo-with-Registerd-mark-New-01-DTdersqc.svg",href:"https://www.ankurahospitals.com/"},
+{name:"9M Hospitals",src:"https://www.9mhospitals.com/wp-content/uploads/2023/12/9M-Logo-with-Registerd-mark-New-01.svg",href:"https://www.9mhospitals.com/"},
 {name:"Star Hospitals",src:"https://starhospitalsuat.s3.amazonaws.com/ujvabylMydyA9er4aLzgR2bR5FJdEJHJaNAal6PM.webp",href:"https://starhospitals.in/"},
 {name:"Malla Reddy Narayana Health",text:true,href:"https://www.narayanahealth.org/"},
 {name:"Renova Hospitals / KIMS Renova Cancer Institute",src:"https://renovahospitals.com/build/assets/new-logo-DZkTr7M-.svg",href:"https://renovahospitals.com/"},
