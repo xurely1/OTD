@@ -82,6 +82,8 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:va
 /* why */
 .why{display:grid;grid-template-columns:1fr 1.4fr;gap:72px;align-items:start}
 .why p{margin:18px 0 0;max-width:40ch}
+.why-cta{margin-top:32px;align-items:center}
+.why-cta .btn{white-space:nowrap}
 .pr{display:grid;grid-template-columns:1fr 1fr;gap:36px 44px}
 .pr div{border-top:1px solid var(--line);padding-top:18px}
 .pr b{display:block;font-weight:500;font-size:20px;margin-bottom:8px}
@@ -349,6 +351,10 @@ footer{background:var(--dk);color:var(--dkm);border-top:1px solid var(--dkl);pad
       <div>
         <h2>One team for software, AI and operations.</h2>
         <p class="mut">Your product gets its own engineers and designers, who build, launch and run it together.</p>
+        <div class="cta why-cta">
+          <a class="btn" href="#contact">Discuss your project</a>
+          <a class="btn secondary" href="mailto:product@oneteam.digital">Email our team</a>
+        </div>
       </div>
       <div class="pr">
         <div><b>One dedicated team</b><p>Engineers and designers assigned to your product, working together every day instead of handing work between vendors.</p></div>
