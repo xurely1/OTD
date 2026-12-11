@@ -24,7 +24,7 @@ module.exports = async (req, res) => {
   if (!key) return res.status(500).json({ error: "Email service is not configured." });
   // Deliver enquiries to the verified OneTeam Digital mailbox unless overridden.
   const to = process.env.CONTACT_TO || "product@oneteam.digital";
-  const from = process.env.CONTACT_FROM || "OneTeam Digital Website <website@oneteam.digital>";
+  const from = process.env.CONTACT_FROM || "OneTeam Digital Website <website@write.oneteam.digital>";
 
   let r;
   try {
