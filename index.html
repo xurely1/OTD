@@ -265,6 +265,16 @@ footer{background:var(--dk);color:var(--dkm);border-top:1px solid var(--dkl);pad
 }
 @media (max-width:560px){.pr,.pr4,.tms{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.case-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.case-card{border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--bg)}
+.case-visual{position:relative;min-height:250px;background:linear-gradient(135deg,#18353f,#2c6870);color:#f4fbfb;display:grid;place-items:center;overflow:hidden}
+.case-visual:before,.case-visual:after{content:"";position:absolute;border:1px solid rgba(207,252,251,.2);border-radius:50%;width:280px;height:280px;animation:caseOrbit 16s linear infinite}.case-visual:after{width:390px;height:390px;animation-direction:reverse;animation-duration:22s}
+.case-core{position:relative;z-index:2;width:104px;height:104px;border-radius:24px;background:#cffcfb;color:#18353f;display:grid;place-items:center;font-size:17px;font-weight:600;box-shadow:0 12px 40px #071a2040}
+.case-node{position:absolute;z-index:2;padding:9px 13px;border:1px solid #8db8bc;border-radius:999px;background:#214552;color:#f4fbfb;font-size:12px;animation:caseFloat 4s ease-in-out infinite}.case-node.n1{top:16%;left:12%}.case-node.n2{top:18%;right:10%;animation-delay:-1s}.case-node.n3{bottom:17%;left:10%;animation-delay:-2s}.case-node.n4{bottom:15%;right:11%;animation-delay:-3s}
+.case-copy{padding:26px 28px 30px}.case-copy h3{font-size:27px;font-weight:400;margin-bottom:10px}.case-copy p{color:var(--muted);font-size:15px;margin:0 0 16px}.case-tags{display:flex;flex-wrap:wrap;gap:7px}.case-tags span{border:1px solid var(--line);border-radius:999px;padding:5px 10px;font-size:12px;color:var(--muted)}
+.case-note{font-size:13px;color:var(--muted);margin-top:22px}.work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}.work-tile{padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--surface)}.work-tile h3{font-size:20px;margin-bottom:7px}.work-tile p{font-size:14px;color:var(--muted);margin:0}
+@keyframes caseOrbit{to{transform:rotate(360deg)}}@keyframes caseFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@media(prefers-reduced-motion:reduce){.case-visual:before,.case-visual:after,.case-node{animation:none}}@media(max-width:760px){.case-grid,.work-grid{grid-template-columns:1fr}.case-visual{min-height:220px}}
 </style>
 </head>
 <body>
@@ -276,11 +286,12 @@ footer{background:var(--dk);color:var(--dkm);border-top:1px solid var(--dkl);pad
       <li><a href="#use-cases">Use cases</a><div class="dd"><div class="wrap ddi" id="ddU"><a class="dh" href="#use-cases" data-ind="0">Healthcare</a><a class="dh" href="#use-cases" data-ind="1">Ecommerce</a><a class="dh" href="#use-cases" data-ind="2">Manufacturing and Construction</a><a class="dh" href="#use-cases" data-ind="3">Retail</a><a class="dh" href="#use-cases" data-ind="4">Technology</a></div></div></li>
       <li><a href="#integrations">Integrations</a></li>
       <li><a href="/insights/">Blog</a></li>
+      <li><a href="#case-studies">Case studies</a></li>
       <li><a href="#why">Why OTD</a></li>
     </ul></nav>
     <div class="bar-r">
       <a class="btn sm" href="#contact">Contact</a>
-      <details class="mm"><summary>Menu</summary><div><a href="#services">Services</a><a href="#use-cases">Use cases</a><a href="#integrations">Integrations</a><a href="/insights/">Blog</a><a href="#why">Why OTD</a></div></details>
+      <details class="mm"><summary>Menu</summary><div><a href="#services">Services</a><a href="#use-cases">Use cases</a><a href="#integrations">Integrations</a><a href="/insights/">Blog</a><a href="#case-studies">Case studies</a><a href="#why">Why OTD</a></div></details>
     </div>
   </div>
 </header>
@@ -496,7 +507,24 @@ footer{background:var(--dk);color:var(--dkm);border-top:1px solid var(--dkl);pad
 
   <section id="faq"><div class="wrap"><div class="head"><h2>Frequently asked questions</h2></div><div class="faqs"><details class="faq"><summary>What does OneTeam Digital do?</summary><p>OneTeam Digital is a global digital engineering company partnering with businesses worldwide. We build software products, AI agents and data solutions, and run them after launch. Our services are grouped as Build, Think and Run.</p></details><details class="faq"><summary>What is AI engineering?</summary><p>AI engineering is the work of turning AI models into reliable products. It covers choosing models, connecting them to your data and tools, testing, security and monitoring so features work every day for real users.</p></details><details class="faq"><summary>How does a dedicated team help you ship faster?</summary><p>A dedicated team of engineers and designers works on your product every day. Decisions happen in one place, work is released in small steps, and AI-assisted planning, coding and testing shorten each cycle.</p></details><details class="faq"><summary>Which AI models and APIs do you work with?</summary><p>We build with leading models such as Anthropic Claude, OpenAI GPT, Google Gemini, Meta Llama and Mistral, plus cloud platforms and business APIs for payments, messaging and CRM. We choose per project for quality, cost and data rules.</p></details><details class="faq"><summary>Where is OTD based?</summary><p>We work with businesses across the world through one connected team. Our delivery model is designed for distributed collaboration, clear ownership and measurable outcomes.</p></details></div></div></section>
 
-  <section id="contact" class="dark">
+  
+<section id="case-studies" class="surf"><div class="wrap">
+<div class="head"><p class="eyebrow">SELECTED DIGITAL ECOSYSTEMS</p><h2>Connected experiences. One digital ecosystem.</h2><p class="mut">We bring patient-facing experiences, business systems and operational workflows together—designed around how each organisation works.</p></div>
+<div class="case-grid">
+<article class="case-card"><div class="case-visual" role="img" aria-label="Animated illustration of a connected hospital digital ecosystem"><span class="case-core">RENOVO</span><span class="case-node n1">Digital presence</span><span class="case-node n2">Patient journeys</span><span class="case-node n3">Connected systems</span><span class="case-node n4">Operations</span></div><div class="case-copy"><p class="eyebrow">HEALTHCARE · DIGITAL TRANSFORMATION</p><h3>Renovo Hospitals</h3><p>An end-to-end digital ecosystem connecting the hospital’s digital touchpoints, patient-facing journeys and business operations through a unified technology approach.</p><div class="case-tags"><span>Web experience</span><span>Patient journeys</span><span>System integration</span><span>Operational workflows</span></div></div></article>
+<article class="case-card"><div class="case-visual" role="img" aria-label="Animated illustration of a connected hospital digital ecosystem"><span class="case-core">FERNANDEZ</span><span class="case-node n1">Digital presence</span><span class="case-node n2">Patient journeys</span><span class="case-node n3">Connected systems</span><span class="case-node n4">Operations</span></div><div class="case-copy"><p class="eyebrow">HEALTHCARE · DIGITAL TRANSFORMATION</p><h3>Fernandez Hospitals</h3><p>An end-to-end digital ecosystem designed to connect the hospital’s digital presence, patient interactions, internal systems and operational workflows.</p><div class="case-tags"><span>Web experience</span><span>Patient journeys</span><span>System integration</span><span>Operational workflows</span></div></div></article>
+</div>
+<p class="case-note">Animated ecosystem illustrations are explanatory visuals, not live system screenshots. Detailed module-level case studies and verified outcomes can be added as implementation evidence is approved.</p>
+<div class="venture-heading" style="margin-top:52px"><p class="eyebrow">DIGITAL PRODUCTS & PLATFORMS</p><h3>Products and platforms across different industries.</h3></div>
+<div class="work-grid">
+<article class="work-tile"><h3>SutoHealth</h3><p>Telehealth discovery and appointment booking, payment workflows and doctor-partner operations.</p></article>
+<article class="work-tile"><h3>Brightday Florals</h3><p>Retail and ecommerce experiences supporting in-store and online customer journeys.</p></article>
+<article class="work-tile"><h3>NueBloom</h3><p>SEO and answer-engine visibility analytics, with Search Console-connected insights.</p></article>
+<article class="work-tile"><h3>GalaHub</h3><p>A story-led social wish-sharing platform with AI-assisted content prompts.</p></article>
+<article class="work-tile"><h3>SutoWellness</h3><p>A private, playful digital wellness experience and interactive couples card products.</p></article>
+<article class="work-tile"><h3>OneTeam Digital</h3><p>Digital engineering website, insights publishing, SEO foundations and automated enquiry handling.</p></article>
+</div></div></section>
+<section id="contact" class="dark">
     <div class="wrap contact">
       <div>
         <h2>Let’s Talk Digital</h2>
