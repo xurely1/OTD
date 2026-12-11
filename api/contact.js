@@ -48,5 +48,7 @@ module.exports = async (req, res) => {
     console.error("Resend error", r.status, await r.text());
     return res.status(502).json({ error: "Could not send the message." });
   }
-  return res.status(200).json({ ok: true });
+  const resendResult = await r.json().catch(() => ({}));
+  console.log("Resend accepted contact enquiry", JSON.stringify({ id: resendResult.id || null, to, from }));
+  return res.status(200).json({ ok: true, emailId: resendResult.id || null });
 };
