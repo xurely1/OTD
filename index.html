@@ -8,6 +8,9 @@
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://www.oneteam.digital/">
 <meta name="theme-color" content="#18353f">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="alternate icon" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/favicon.svg">
 <meta name="author" content="OneTeam Digital">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OneTeam Digital">
@@ -667,12 +670,14 @@ iq.addEventListener("input",renderI);
 /* routing: each view has its own title and description */
 var views=qa(".view");
 function setMeta(sel,v){var m=document.querySelector(sel);if(m)m.setAttribute("content",v)}
+var activePageTitle="AI Engineering Company in Hyderabad | OneTeam Digital (OTD)";
 function route(){
   var h=location.hash.slice(1),v=null;
   views.forEach(function(x){if(x.dataset.route===h)v=x});
   if(!v)v=$("v-home");
   views.forEach(function(x){x.hidden=x!==v});
-  document.title=v.dataset.title;
+  activePageTitle=v.dataset.title;
+  document.title=activePageTitle;
   setMeta('meta[name="description"]',v.dataset.desc);
   setMeta('meta[property="og:title"]',v.dataset.title);
   setMeta('meta[property="og:description"]',v.dataset.desc);
@@ -682,6 +687,15 @@ function route(){
   if(t)t.scrollIntoView();else window.scrollTo(0,0);
 }
 window.addEventListener("hashchange",route);route();
+/* Rotate concise browser-tab copy while retaining full SEO metadata. */
+(function(){
+  var labels=["AI Engineering • OneTeam Digital","Product Engineering • OneTeam Digital","Agentic AI & Automation • OneTeam Digital","Cloud, DevOps & Security • OneTeam Digital","Digital Transformation • OneTeam Digital"];
+  var index=0,timer=null;
+  function rotate(){if(document.visibilityState==="visible"){document.title=labels[index%labels.length];index++;}}
+  function start(){if(timer)clearInterval(timer);timer=setInterval(rotate,3200);}
+  document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"){document.title=activePageTitle;index=0;rotate();}else{document.title=activePageTitle;}});
+  start();
+})();
 /* illustrations */
 var ICONS={build:'<path d="M3 8l9-5 9 5-9 5-9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 16l9 5 9-5"/>',think:'<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.5 6h7M7.5 8l3.5 8M16.5 8l-3.5 8"/>',run:'<path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>'};
 qa(".pc").forEach(function(b){b.insertAdjacentHTML("afterbegin",'<svg class="pci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS[b.dataset.k]+'</svg>')});
