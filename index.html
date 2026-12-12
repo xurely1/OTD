@@ -1250,3 +1250,15 @@ input,textarea,select{background:#FFFFFF!important;color:#1D3028!important;borde
 ::selection{background:#CFE4D3!important;color:#183D2D!important}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
 </style><style>:root{--bg:#F7F8F4!important;--surface:#EDF3ED!important;--ink:#1D3028!important;--muted:#5B7165!important;--line:#D5E2D8!important;--dk:#183D2D!important;--dk2:#28583D!important;--dkl:#47785A!important;--dki:#F6FAF5!important;--dkm:#D7E7D9!important;--aq:#CFE4D3!important}html,body{background:#F7F8F4!important;color:#1D3028!important}header{background:#F7F8F4!important;border-color:#D5E2D8!important}section:not(.dark):not(.hero),main:not(.dark){background-color:#F7F8F4!important}section:nth-of-type(even):not(.dark):not(.hero){background-color:#EDF3ED!important}.dark,.hero{background-color:#183D2D!important;color:#F6FAF5!important}footer{background:#183D2D!important;color:#F6FAF5!important;border-color:#183D2D!important}p,li,.muted,.small{color:#40594A}.card,.panel,.pc,.item,.post,.faq-item,.integration-card,.showcase-card,.cta{background:#FFFFFF!important;border-color:#D5E2D8!important}.tag,.pill,.tags span{background:#E3EEE5!important;color:#28583D!important;border-color:#C9DCCB!important}input,textarea,select{background:#FFFFFF!important;color:#1D3028!important;border-color:#C9DCCB!important}::selection{background:#CFE4D3!important;color:#183D2D!important}</style>
+<style>
+/* Fix hero CTA container accidentally inheriting the card surface style */
+#top .cta,.hero .cta{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important}
+#top .btn{background:#CFE4D3!important;color:#183D2D!important;border:1px solid #CFE4D3!important;box-shadow:0 8px 20px rgba(0,0,0,.12)!important}
+#top .btn.o{background:transparent!important;color:#F6FAF5!important;border:1px solid rgba(215,231,217,.8)!important;box-shadow:none!important}
+#top .btn:hover{background:#E3EEE5!important;color:#183D2D!important;border-color:#E3EEE5!important}
+#top .btn.o:hover{background:rgba(246,250,245,.12)!important;color:#FFFFFF!important;border-color:#FFFFFF!important}
+#top .tagline{background:transparent!important;color:#D7E7D9!important}
+#top .lead{color:#D7E7D9!important}
+#top .cta{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+@media(max-width:640px){#top .cta{align-items:stretch}#top .cta .btn{justify-content:center;width:100%}}
+</style>
