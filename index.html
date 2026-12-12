@@ -408,6 +408,60 @@ footer{background:#0b1c1b;border-color:#34504a;color:#bdcbbf}
 @media(max-width:900px){section{padding:78px 0}.hero{min-height:0;padding:98px 0 72px}.hero:after{width:300px;height:300px;right:-100px;top:4%}.hg{grid-template-columns:1fr}.art{max-width:580px;margin:10px auto 0}.hero h1{max-width:12ch}}
 @media(max-width:560px){.wrap{padding-left:22px;padding-right:22px}.hero{padding:76px 0 56px}.hero h1{font-size:clamp(48px,13vw,70px)}.lead{font-size:17px}.bar{height:68px}.logo{font-size:23px}.case-art{height:230px}}
 @media(prefers-reduced-motion:reduce){.hero .art svg{animation:none}.btn,.pc,.case-card{transition:none}}
+
+/* Case studies: varied editorial layouts and a softer, more expressive palette */
+#case-studies{background:#f3f1eb}
+#case-studies .head .eyebrow{color:#a66c4d}
+#case-studies .case-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+#case-studies .case-card{border-radius:22px;border-color:#dedbd2;background:#fbfaf7;box-shadow:0 10px 30px rgba(34,48,48,.055)}
+#case-studies .case-card:hover{border-color:#b88a6b;box-shadow:0 18px 42px rgba(34,48,48,.12)}
+#case-studies .case-art{height:250px}
+#case-studies .case-art.health{background:linear-gradient(135deg,#244b53,#47737a 58%,#a8c1b5)}
+#case-studies .case-art.retail{background:linear-gradient(135deg,#795b4d,#bd8d70 58%,#e4c5a7)}
+#case-studies .case-art.ai{background:radial-gradient(ellipse at 50% 48%,#6c9bad,#29485b 58%,#172e3b)}
+#case-studies .case-art.social{background:linear-gradient(135deg,#435e59,#839b88 58%,#d8c18e)}
+#case-studies .case-art.wellness{background:linear-gradient(135deg,#55465b,#92788e 58%,#d7b8ad)}
+#case-studies .case-art.health:before{border-color:#ffffff55;box-shadow:0 0 0 36px #ffffff14,0 0 0 72px #ffffff09}
+#case-studies .case-art.retail:before{background:linear-gradient(145deg,#f1d9c6,#9e7059);box-shadow:-130px 75px 0 -42px #d8b69c,90px 90px 0 -54px #f0d8c3}
+#case-studies .case-art.ai:before{background:repeating-conic-gradient(from 0deg at 50% 50%,#c4e0e922 0deg 1deg,transparent 1deg 13deg)}
+#case-studies .case-art.social:before,#case-studies .case-art.social:after{background:linear-gradient(145deg,#f1e4c9,#a9b9a6)}
+#case-studies .case-art.social:after{background:linear-gradient(145deg,#fff1d8,#a4b6a9)}
+#case-studies .case-art.wellness:after{background:#ead7d1;box-shadow:55px 0 0 #c4a6ba}
+#case-studies .case-flow span{background:#172e3bd9;border-color:#ffffff80}
+#case-studies .case-copy{padding:28px 30px 30px}
+#case-studies .case-copy .eyebrow{color:#a66c4d}
+#case-studies .case-copy h3{font-size:28px;letter-spacing:-.035em}
+#case-studies .case-tags span{background:#f0eee7;border-color:#dedbd2;color:#4e6262}
+/* Renovo / Fernandez: featured split-story layout */
+#case-studies .case-card:nth-child(1){grid-column:1/-1;display:grid;grid-template-columns:1.05fr .95fr;min-height:340px}
+#case-studies .case-card:nth-child(1) .case-art{height:100%;min-height:340px}
+#case-studies .case-card:nth-child(1) .case-copy{align-self:center;padding:38px 42px}
+/* Brightday: compact visual-led card */
+#case-studies .case-card:nth-child(2) .case-art{height:218px}
+#case-studies .case-card:nth-child(2) .case-copy{padding-top:22px}
+/* NueBloom: reverse split, with a deeper data-led canvas */
+#case-studies .case-card:nth-child(3){display:grid;grid-template-columns:.9fr 1.1fr}
+#case-studies .case-card:nth-child(3) .case-art{height:100%;min-height:330px;grid-column:2;grid-row:1}
+#case-studies .case-card:nth-child(3) .case-copy{grid-column:1;grid-row:1;align-self:center;padding:30px}
+/* GalaHub: warmer, lighter story panel */
+#case-studies .case-card:nth-child(4) .case-art{height:205px}
+#case-studies .case-card:nth-child(4) .case-copy{background:#f4f0e7}
+/* SutoWellness: wide closing feature */
+#case-studies .case-card:nth-child(5){grid-column:1/-1;display:grid;grid-template-columns:.85fr 1.15fr}
+#case-studies .case-card:nth-child(5) .case-art{height:100%;min-height:285px}
+#case-studies .case-card:nth-child(5) .case-copy{align-self:center;padding:34px 42px}
+#case-studies .case-approach{background:linear-gradient(135deg,#243f46,#315b5d 72%,#526c66);border-color:#526c66;color:#f8f5ed}
+#case-studies .approach-intro h3,#case-studies .approach-step h4,#case-studies .approach-foot b{color:#f8f5ed}
+#case-studies .approach-intro>p:last-child,#case-studies .approach-foot p,#case-studies .approach-step p{color:#d4dfd8}
+#case-studies .approach-steps,#case-studies .approach-step+.approach-step{border-color:#66807a}
+#case-studies .approach-num{border-color:#d2a17f;color:#e6b99b}
+@media(max-width:760px){
+ #case-studies .case-grid{grid-template-columns:1fr}
+ #case-studies .case-card:nth-child(1),#case-studies .case-card:nth-child(3),#case-studies .case-card:nth-child(5){grid-column:auto;display:flex;flex-direction:column}
+ #case-studies .case-card:nth-child(1) .case-art,#case-studies .case-card:nth-child(3) .case-art,#case-studies .case-card:nth-child(5) .case-art{height:230px;min-height:230px}
+ #case-studies .case-card:nth-child(3) .case-art,#case-studies .case-card:nth-child(3) .case-copy{grid-column:auto;grid-row:auto}
+ #case-studies .case-card:nth-child(1) .case-copy,#case-studies .case-card:nth-child(5) .case-copy{padding:26px}
+}
 </style>
 </head>
 <body>
