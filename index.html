@@ -532,6 +532,7 @@ input,textarea,select{background:var(--bg);color:var(--ink);border-color:var(--l
       <div class="cta">
         <a class="btn" href="#contact">Request a free consultation call <span aria-hidden="true">↗</span></a>
         <a class="btn o" href="#services">Explore services</a>
+        <a class="btn o" href="#case-studies">View selected work</a>
       </div>
       <p class="tagline mut">Tell us what you’re building. We’ll review your requirements and discuss practical next steps on a free consultation call.</p>
     </div>
@@ -585,7 +586,7 @@ input,textarea,select{background:var(--bg);color:var(--ink);border-color:var(--l
 </section>
 
   <section id="case-studies" class="surf"><div class="wrap">
-<div class="head"><p class="eyebrow">INDUSTRY EXPERIENCE</p><h2>Digital experiences, shaped around the industry.</h2><p class="mut">Different industries. Different customer expectations. One team designing the right digital experience for each.</p></div>
+<div class="head"><p class="eyebrow">INDUSTRY EXPERIENCE</p><h2>Digital experiences, shaped around the industry.</h2><p class="mut">Selected work across healthcare, commerce, AI and data, social experiences and digital wellness. Explore the context behind each product and engagement.</p></div>
 <div class="case-grid">
 <article class="case-card"><div class="case-art health" role="img" aria-label="Healthcare ecosystem diagram connecting hospital systems, digital touchpoints and patient journeys"><span class="art-label">01 / HEALTHCARE</span><span class="art-title">Care, connected.</span><div class="case-flow"><span>Hospital ecosystems</span><i></i><span>Digital touchpoints</span><i></i><span>Patient journeys</span></div></div><div class="case-copy"><p class="eyebrow">HOSPITALS & TELEHEALTH</p><h3>Healthcare ecosystems</h3><p>OneTeam Digital has delivered end-to-end digital ecosystem work for Renovo Hospitals and Fernandez Hospital. In the same sector, SutoHealth focuses on the patient-facing journey: finding a doctor, booking an appointment and joining an online consultation.</p><p class="case-detail"><b>How to read the diagram</b> It shows the broad healthcare experience—from hospital-wide digital ecosystems to the touchpoints patients use. It is an industry-level view, not a claim that every hospital uses the same system architecture.</p><div class="case-tags"><span>Renovo Hospitals</span><span>Fernandez Hospital</span><span>SutoHealth</span></div></div></article>
 <article class="case-card"><div class="case-art retail" role="img" aria-label="Retail journey diagram linking product discovery, online ordering and physical retail"><span class="art-label">02 / RETAIL & COMMERCE</span><span class="art-title">From browse to bouquet.</span><div class="case-flow"><span>Discover</span><i></i><span>Order</span><i></i><span>Store</span></div></div><div class="case-copy"><p class="eyebrow">RETAIL · ECOMMERCE</p><h3>Brightday Florals</h3><p>Brightday Florals brings its online storefront into a business that also serves customers through a physical retail experience. The digital journey supports product discovery and online orders while keeping the brand experience connected to the store.</p><p class="case-detail"><b>How to read the diagram</b> The flow links three customer moments: discovering products, placing an online order and engaging with the physical store. It represents the connected retail experience rather than a detailed fulfilment-system map.</p><div class="case-tags"><span>Product discovery</span><span>Online storefront</span><span>Physical retail</span></div></div></article>
@@ -1080,3 +1081,19 @@ $("cform").addEventListener("submit",function(e){
 </script>
 </body>
 </html>
+
+<style>
+/* Case study clarity and static artwork */
+#case-studies{scroll-margin-top:90px}
+#case-studies .head{max-width:850px;margin-bottom:34px}
+#case-studies .head h2{font-size:clamp(34px,4.5vw,54px);line-height:1.12;max-width:760px}
+#case-studies .head .mut{font-size:17px;max-width:680px}
+#case-studies .case-art.ai:before,#case-studies .case-art.ai:after{animation:none!important;transform:none!important}
+#case-studies .case-art.ai:before{inset:0;mask-image:none}
+#case-studies .case-card{transition:box-shadow .2s ease,border-color .2s ease}
+#case-studies .case-card:hover{transform:none}
+#case-studies .case-read{display:inline-flex;gap:9px;align-items:center;margin-top:20px;padding:11px 16px;border-radius:999px;background:#302B40;color:#FAF7F1;text-decoration:none;font-size:13px;font-weight:600}
+#case-studies .case-read:hover{background:#51485F}
+#case-studies .case-card{position:relative}
+@media(max-width:760px){#case-studies .head h2{font-size:34px}}
+</style>
