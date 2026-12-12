@@ -1310,3 +1310,31 @@ input,textarea,select{background:#FFFFFF!important;color:#1D3028!important;borde
  #services .list{grid-template-columns:1fr;gap:0}
 }
 </style>
+<style>
+/* Use cases: keep the content panel inside the forest-green section */
+#use-cases{background:#183D2D!important;color:#F6FAF5!important}
+#use-cases .head h2{color:#F6FAF5!important}
+#use-cases .head p{color:#D7E7D9!important}
+#use-cases .inds .ind{color:#D7E7D9!important;border-left-color:#47785A!important}
+#use-cases .inds .ind[aria-selected="true"]{color:#FFFFFF!important;background:rgba(246,250,245,.09)!important;border-left-color:#CFE4D3!important}
+#use-cases .panel,
+#use-cases .panel[role="tabpanel"]{
+ background:rgba(246,250,245,.045)!important;
+ color:#F6FAF5!important;
+ border:1px solid #47785A!important;
+ border-radius:18px!important;
+ padding:30px 34px!important;
+ box-shadow:none!important;
+}
+#use-cases .panel h3{color:#FFFFFF!important;font-weight:650!important;margin:0 0 18px!important}
+#use-cases .panel ul{list-style:none;margin:0;padding:0}
+#use-cases .panel li{color:#E2EEE4!important;border-top:1px solid #47785A!important;padding:18px 0!important;max-width:none!important;line-height:1.55}
+#use-cases .panel li:first-child{border-top:1px solid #47785A!important}
+@media(max-width:760px){
+ #use-cases .uc{grid-template-columns:1fr;gap:24px}
+ #use-cases .inds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ #use-cases .ind{border-left:0;border-bottom:2px solid #47785A!important;padding:12px}
+ #use-cases .panel{padding:22px!important}
+ #use-cases .panel h3{font-size:28px}
+}
+</style>
