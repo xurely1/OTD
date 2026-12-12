@@ -462,6 +462,46 @@ footer{background:#0b1c1b;border-color:#34504a;color:#bdcbbf}
  #case-studies .case-card:nth-child(3) .case-art,#case-studies .case-card:nth-child(3) .case-copy{grid-column:auto;grid-row:auto}
  #case-studies .case-card:nth-child(1) .case-copy,#case-studies .case-card:nth-child(5) .case-copy{padding:26px}
 }
+
+/* Global OTD palette refresh — warm mineral neutrals with aubergine and clay */
+:root{
+ --bg:#F7F4EF;--surface:#EEE9E2;--ink:#292631;--muted:#746E78;--line:#DDD6CE;
+ --dk:#302B40;--dk2:#484158;--dkl:#756A83;--dki:#FAF7F1;--dkm:#D8D0DB;
+ --aq:#D9B9A5;--yl:#EBD3AE;color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+ :root:not([data-theme="light"]){--bg:#191720;--surface:#24212B;--ink:#F4EFE8;--muted:#B8AFBA;--line:#393441;--dk:#211D2D;--dk2:#302A3D;--dkl:#8D8199;--dki:#F4EFE8;--dkm:#C8BECE;--aq:#D9B9A5;--yl:#EBD3AE;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#191720;--surface:#24212B;--ink:#F4EFE8;--muted:#B8AFBA;--line:#393441;--dk:#211D2D;--dk2:#302A3D;--dkl:#8D8199;--dki:#F4EFE8;--dkm:#C8BECE;--aq:#D9B9A5;--yl:#EBD3AE;color-scheme:dark}
+body{background:var(--bg);color:var(--ink)}
+header{background:var(--bg);border-color:var(--line)}
+section:not(.dark){background-color:var(--bg)}
+section:nth-of-type(even):not(.dark){background-color:var(--surface)}
+.dark,.hero{background-color:var(--dk);color:var(--dki)}
+.hero{background-image:radial-gradient(60% 80% at 6% 0%,rgba(235,211,174,.24),transparent 62%),radial-gradient(55% 70% at 100% 100%,rgba(217,185,165,.2),transparent 62%),linear-gradient(125deg,#302B40,#484158 68%,#62566A)}
+.dark .btn{background:var(--aq);color:#302B40}
+.btn{background:var(--ink);color:var(--bg)}
+.btn.o{border-color:currentColor}
+.pc,.item,.post,.faq-item,.integration-card,.showcase-card{border-color:var(--line)}
+.pc{background:var(--surface)}
+.pc[aria-selected="true"]{background:var(--dk);border-color:var(--dk);color:var(--dki)}
+.tag,.pill,.case-tags span{background:#EAE2D9;color:#574B55;border-color:#D8CBBF}
+#case-studies{background:#F0EBE4}
+#case-studies .case-card{background:#FAF7F1;border-color:#DED4CA}
+#case-studies .case-art.health{background:linear-gradient(135deg,#3D465B,#77718B 58%,#C6AFA7)}
+#case-studies .case-art.retail{background:linear-gradient(135deg,#795C50,#B7836B 58%,#E5C7A9)}
+#case-studies .case-art.ai{background:radial-gradient(ellipse at 50% 48%,#A8A0B8,#51485F 58%,#292535)}
+#case-studies .case-art.social{background:linear-gradient(135deg,#645C70,#A18C92 58%,#E2C9A8)}
+#case-studies .case-art.wellness{background:linear-gradient(135deg,#65516A,#A17D91 58%,#E4C7B8)}
+#case-studies .case-approach{background:linear-gradient(135deg,#302B40,#484158 72%,#62566A);border-color:#62566A}
+#case-studies .case-copy .eyebrow,#case-studies .head .eyebrow{color:#A36E58}
+#case-studies .case-tags span{background:#EEE6DE;border-color:#DED2C8;color:#5B505A}
+#case-studies .case-flow span{background:#302B40E8;border-color:#FFFFFF70}
+#clients,.clients,.ventures{background:var(--surface)}
+footer{background:#211D2D;color:#F4EFE8}
+footer a{color:#E5D7CF}
+input,textarea,select{background:var(--bg);color:var(--ink);border-color:var(--line)}
+::selection{background:#D9B9A5;color:#292631}
 </style>
 </head>
 <body>
