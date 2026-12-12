@@ -587,6 +587,7 @@ input,textarea,select{background:var(--bg);color:var(--ink);border-color:var(--l
 
   <section id="case-studies" class="surf"><div class="wrap">
 <div class="head"><p class="eyebrow">INDUSTRY EXPERIENCE</p><h2>Digital experiences, shaped around the industry.</h2><p class="mut">Selected work across healthcare, commerce, AI and data, social experiences and digital wellness. Explore the context behind each product and engagement.</p></div>
+<div class="case-scroll-hint" aria-hidden="true"><span>Explore selected work</span><span>Scroll horizontally <b>→</b></span></div>
 <div class="case-grid">
 <article class="case-card"><div class="case-art health" role="img" aria-label="Healthcare ecosystem diagram connecting hospital systems, digital touchpoints and patient journeys"><span class="art-label">01 / HEALTHCARE</span><span class="art-title">Care, connected.</span><div class="case-flow"><span>Hospital ecosystems</span><i></i><span>Digital touchpoints</span><i></i><span>Patient journeys</span></div></div><div class="case-copy"><p class="eyebrow">HOSPITALS & TELEHEALTH</p><h3>Healthcare ecosystems</h3><p>OneTeam Digital has delivered end-to-end digital ecosystem work for Renovo Hospitals and Fernandez Hospital. In the same sector, SutoHealth focuses on the patient-facing journey: finding a doctor, booking an appointment and joining an online consultation.</p><p class="case-detail"><b>How to read the diagram</b> It shows the broad healthcare experience—from hospital-wide digital ecosystems to the touchpoints patients use. It is an industry-level view, not a claim that every hospital uses the same system architecture.</p><div class="case-tags"><span>Renovo Hospitals</span><span>Fernandez Hospital</span><span>SutoHealth</span></div></div></article>
 <article class="case-card"><div class="case-art retail" role="img" aria-label="Retail journey diagram linking product discovery, online ordering and physical retail"><span class="art-label">02 / RETAIL & COMMERCE</span><span class="art-title">From browse to bouquet.</span><div class="case-flow"><span>Discover</span><i></i><span>Order</span><i></i><span>Store</span></div></div><div class="case-copy"><p class="eyebrow">RETAIL · ECOMMERCE</p><h3>Brightday Florals</h3><p>Brightday Florals brings its online storefront into a business that also serves customers through a physical retail experience. The digital journey supports product discovery and online orders while keeping the brand experience connected to the store.</p><p class="case-detail"><b>How to read the diagram</b> The flow links three customer moments: discovering products, placing an online order and engaging with the physical store. It represents the connected retail experience rather than a detailed fulfilment-system map.</p><div class="case-tags"><span>Product discovery</span><span>Online storefront</span><span>Physical retail</span></div></div></article>
@@ -1154,4 +1155,26 @@ $("cform").addEventListener("submit",function(e){
  #case-studies .case-card:nth-child(5) .case-copy{padding:22px!important}
 }
 @media(prefers-reduced-motion:reduce){#case-studies .case-grid{scroll-behavior:auto}#case-studies .case-card{transition:none}}
+</style>
+<style>
+/* Case study contrast and scroll affordance */
+#case-studies .case-card{color:#292631;background:#FAF7F1}
+#case-studies .case-copy{color:#292631;background:#FAF7F1}
+#case-studies .case-copy h3,
+#case-studies .case-copy h3 a{color:#292631!important;opacity:1!important;font-weight:650}
+#case-studies .case-copy .eyebrow{color:#87563F!important;opacity:1}
+#case-studies .case-copy p,
+#case-studies .case-copy>p:not(.eyebrow){color:#514B56!important;opacity:1}
+#case-studies .case-detail{border-color:#C9BFB5}
+#case-studies .case-detail b{color:#51443F!important}
+#case-studies .case-tags span{background:#EEE6DE!important;color:#51443F!important;border-color:#D5C8BC!important}
+#case-studies .case-read{background:#302B40;color:#fff!important}
+#case-studies .case-scroll-hint{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 2px 10px;color:#625968;font-size:13px;font-weight:600}
+#case-studies .case-scroll-hint span:last-child{color:#87563F}
+#case-studies .case-scroll-hint b{font-size:18px;margin-left:5px}
+#case-studies .case-grid{scrollbar-width:auto;scrollbar-color:#756A83 #E5DED7}
+#case-studies .case-grid::-webkit-scrollbar{height:10px}
+#case-studies .case-grid::-webkit-scrollbar-track{background:#E5DED7}
+#case-studies .case-grid::-webkit-scrollbar-thumb{background:#756A83}
+@media(max-width:560px){#case-studies .case-scroll-hint{font-size:12px}}
 </style>
