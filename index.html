@@ -1178,3 +1178,57 @@ $("cform").addEventListener("submit",function(e){
 #case-studies .case-grid::-webkit-scrollbar-thumb{background:#756A83}
 @media(max-width:560px){#case-studies .case-scroll-hint{font-size:12px}}
 </style>
+<style>
+
+/* OneTeam Digital unified forest-green design system */
+:root{
+ --bg:#F7F8F4;--surface:#EDF3ED;--ink:#1D3028;--muted:#5B7165;--line:#D5E2D8;
+ --dk:#183D2D;--dk2:#28583D;--dkl:#47785A;--dki:#F6FAF5;--dkm:#D7E7D9;
+ --aq:#CFE4D3;--yl:#E5D9A9;color-scheme:light;
+}
+body{background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+header{background:var(--bg);border-color:var(--line)}
+section:not(.dark){background-color:var(--bg)}
+section:nth-of-type(even):not(.dark){background-color:var(--surface)}
+.dark,.hero{background-color:var(--dk);color:var(--dki)}
+.hero{background-image:radial-gradient(60% 80% at 6% 0%,rgba(207,228,211,.16),transparent 62%),radial-gradient(55% 70% at 100% 100%,rgba(71,120,90,.24),transparent 62%),linear-gradient(125deg,#183D2D,#28583D 68%,#47785A)}
+.hero h1,h1,h2,h3{letter-spacing:-.035em}
+.hero h1{font-weight:650}
+h2,h3{font-weight:650}
+.btn{background:#1D3028;color:#fff;border:1px solid #1D3028;font-weight:650;box-shadow:0 5px 14px rgba(24,61,45,.12)}
+.btn:hover{background:#2E6848;border-color:#2E6848;transform:translateY(-1px)}
+.dark .btn{background:#CFE4D3;color:#183D2D;border-color:#CFE4D3}
+.btn.o{background:transparent;color:inherit;border-color:currentColor;box-shadow:none}
+.pc,.item,.post,.faq-item,.integration-card,.showcase-card{border-color:var(--line)}
+.pc{background:var(--surface)}
+.pc[aria-selected="true"]{background:var(--dk);border-color:var(--dk);color:var(--dki)}
+.tag,.pill,.case-tags span{background:#E3EEE5;color:#28583D;border-color:#C9DCCB}
+#case-studies{background:#EDF3ED}
+#case-studies .case-card{background:#FFFFFF;border-color:#D5E2D8;box-shadow:0 10px 28px rgba(24,61,45,.07)}
+#case-studies .case-card:hover{border-color:#83A98D;box-shadow:0 16px 34px rgba(24,61,45,.13)}
+#case-studies .case-copy h3{color:#1D3028!important}
+#case-studies .case-copy p{color:#40594A!important}
+#case-studies .case-copy .eyebrow,#case-studies .head .eyebrow{color:#2E6848!important}
+#case-studies .case-tags span{background:#EAF2EA!important;border-color:#D1E1D3!important;color:#355C45!important}
+#case-studies .case-flow span{background:#183D2DE8;border-color:#FFFFFF80}
+#case-studies .case-approach{background:linear-gradient(125deg,#183D2D,#28583D 72%,#47785A);border-color:#47785A}
+#case-studies .approach-intro h3,#case-studies .approach-step h4,#case-studies .approach-foot b{color:#F6FAF5}
+#case-studies .approach-intro>p:last-child,#case-studies .approach-foot p,#case-studies .approach-step p{color:#D7E7D9}
+#case-studies .approach-steps,#case-studies .approach-step+.approach-step{border-color:#668C72}
+#case-studies .approach-num{border-color:#CFE4D3;color:#CFE4D3}
+#case-studies .case-read{background:#183D2D;color:#fff}
+#case-studies .case-art.health{background:linear-gradient(135deg,#183D2D,#47785A 58%,#A9C8AD)}
+#case-studies .case-art.retail{background:linear-gradient(135deg,#536B4F,#9BB58E 58%,#E2D8B7)}
+#case-studies .case-art.ai{background:radial-gradient(ellipse at 50% 48%,#A9C8AD,#28583D 58%,#183D2D)}
+#case-studies .case-art.social{background:linear-gradient(135deg,#355C45,#82A88A 58%,#D8DDBB)}
+#case-studies .case-art.wellness{background:linear-gradient(135deg,#345B49,#7D9D83 58%,#D9DCC4)}
+#clients,.clients,.ventures{background:var(--surface)}
+footer{background:#183D2D;color:#F6FAF5}
+footer a{color:#D7E7D9}
+input,textarea,select{background:var(--bg);color:var(--ink);border-color:var(--line)}
+::selection{background:#CFE4D3;color:#183D2D}
+a{ text-underline-offset:3px }
+:focus-visible{outline:3px solid #4D8B60;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+</style>
