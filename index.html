@@ -1336,3 +1336,128 @@ input,textarea,select{background:#FFFFFF!important;color:#1D3028!important;borde
  #use-cases .panel h3{font-size:28px}
 }
 </style>
+
+<style id="otd-mobile-optimisation">
+/* Mobile-first refinement: layout, navigation, readability and touch ergonomics */
+html{overflow-x:clip;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
+body{min-width:320px;overflow-x:clip}
+img,svg,video,canvas,iframe{max-width:100%}
+.wrap{width:100%;min-width:0}
+header .bar{min-width:0}
+header .logo{flex:0 0 auto}
+header .bar-r{min-width:0}
+header .mm summary{min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;padding:8px 15px;font-weight:650}
+header .mm[open] div{position:fixed;top:calc(env(safe-area-inset-top,0px) + 76px);left:16px;right:16px;width:auto;min-width:0;max-height:calc(100dvh - env(safe-area-inset-top,0px) - 92px);overflow-y:auto;overscroll-behavior:contain;padding:10px;border-radius:18px;background:#F7F8F4;border:1px solid #D5E2D8;box-shadow:0 18px 44px rgba(12,38,25,.2);z-index:50}
+header .mm[open] a{display:flex;align-items:center;min-height:48px;padding:12px 14px;border-radius:10px;font-size:15px;font-weight:600}
+header .mm[open] a:active{background:#E3EEE5}
+section{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 76px)}
+button,.btn,summary,input,textarea,select{touch-action:manipulation}
+button,.btn{min-height:44px}
+input,textarea,select{font-size:16px}
+#contact form label{min-width:0}
+#contact form input,#contact form textarea{width:100%;min-width:0}
+#contact form button{width:100%;justify-content:center}
+.case-grid,#case-studies .case-grid{overscroll-behavior-x:contain;scrollbar-width:thin}
+.case-card,.post,.tm,.pc,.showcase-card,.venture-card{min-width:0}
+.case-copy,.case-copy p,.post p,.tm p,.item p{overflow-wrap:anywhere}
+#case-studies .case-scroll-hint{padding-inline:2px}
+footer .foot{min-width:0}
+footer a{overflow-wrap:anywhere}
+@media(max-width:900px){
+ .wrap{padding-left:22px;padding-right:22px}
+ header .bar{height:66px;gap:12px}
+ header .bar-r{gap:8px}
+ header .bar-r>.btn{padding:9px 15px;font-size:14px;min-height:42px}
+ .hero{min-height:0;align-items:flex-start}
+ .hero .hg{gap:26px}
+ .hero .art{width:100%;max-width:560px}
+ .why,.contact{align-items:start}
+ .contact{grid-template-columns:1fr}
+ .foot{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+ .pr4,.tms{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .st{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .posts{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px){
+ section{padding:58px 0}
+ .wrap{padding-left:18px;padding-right:18px}
+ header .bar{height:62px}
+ header .logo{font-size:23px}
+ header .bar-r>.btn{padding:8px 12px;font-size:13px}
+ header .mm summary{font-size:14px;padding:7px 12px}
+ .hero{padding:66px 0 44px}
+ .hero .hg{gap:22px}
+ .hero h1,.hg h1{font-size:clamp(42px,11.5vw,62px);line-height:1.02;max-width:11ch}
+ .hero .lead,.lead{font-size:17px;line-height:1.65;margin:18px 0 24px}
+ .hero .tagline{font-size:14px;line-height:1.6;margin-top:24px}
+ .hero .cta{display:grid;grid-template-columns:1fr;gap:10px}
+ .hero .cta .btn{width:100%;justify-content:center;text-align:center;white-space:normal;padding:13px 16px}
+ .hero .art{margin:4px auto 0}
+ .head{margin-bottom:28px}
+ .head h2,h2{font-size:clamp(30px,8vw,42px);line-height:1.08}
+ .head p{font-size:15px;line-height:1.65}
+ .pr,.pr4,.tms,.st,.posts,.showcase-grid,.venture-grid{grid-template-columns:1fr}
+ .pr,.pr4{gap:20px}
+ .pr b,.pr4 b{font-size:18px}
+ .tm{min-height:0;padding:22px}
+ .pc{border-radius:18px;padding:20px;gap:8px}
+ .pc b{font-size:28px}
+ #services .list{grid-template-columns:1fr}
+ #services .item{padding:18px 0}
+ #services .item h3{font-size:19px}
+ #use-cases .uc{gap:18px}
+ #use-cases .inds{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ #use-cases .ind{min-width:0;white-space:normal;text-align:left;font-size:13px;line-height:1.35;padding:11px 9px}
+ #use-cases .panel{padding:20px!important}
+ #use-cases .panel h3{font-size:25px;line-height:1.12}
+ #use-cases .panel li{font-size:15px;padding:14px 0!important}
+ #integrations .tabs{gap:7px}
+ #integrations .tab{padding:8px 13px;font-size:14px}
+ #integrations .ig{grid-template-columns:1fr}
+ #integrations .isearch input{max-width:none}
+ #clients.showcase{padding:58px 0}
+ #clients .showcase-grid,.showcase-grid,.venture-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .showcase-card{min-height:100px;padding:12px 8px}
+ .showcase-card img{max-width:100%;height:32px}
+ .case-grid,#case-studies .case-grid{gap:14px}
+ #case-studies .case-card{flex-basis:86vw;max-width:420px}
+ #case-studies .case-card .case-art{flex-basis:190px;height:190px!important;min-height:190px!important}
+ #case-studies .case-card .case-copy{padding:20px!important}
+ #case-studies .case-copy h3{font-size:22px;line-height:1.2}
+ #case-studies .case-copy p{font-size:14px;line-height:1.6}
+ #case-studies .case-read{min-height:44px}
+ .case-approach{padding:22px 18px}
+ .approach-steps{grid-template-columns:1fr}
+ .approach-step,.approach-step+.approach-step{padding:16px 0;border-left:0;border-top:1px solid #668C72}
+ .approach-step:first-child{border-top:0}
+ .approach-foot{grid-template-columns:1fr;gap:8px}
+ .faq summary{font-size:16px;line-height:1.45}
+ .faq p{font-size:14px}
+ .post{padding:22px;border-radius:18px}
+ .post h3{font-size:20px}
+ .contact{gap:24px}
+ #contact form{gap:12px}
+ #contact form input,#contact form textarea{padding:13px 14px}
+ footer{padding:44px 0 24px}
+ footer .foot{grid-template-columns:1fr 1fr;gap:24px 18px}
+ footer .foot>div:first-child{grid-column:1/-1}
+ footer .legal{margin-top:28px;gap:14px;align-items:flex-start}
+ footer .legal>div{display:flex;flex-wrap:wrap;gap:10px 16px}
+ footer .legal a,footer .legal button{margin:0}
+}
+@media(max-width:380px){
+ .wrap{padding-left:16px;padding-right:16px}
+ header .bar{gap:8px}
+ header .bar-r{gap:6px}
+ header .bar-r>.btn{font-size:12px;padding:8px 10px}
+ header .mm summary{font-size:13px;padding:7px 10px}
+ .hero h1,.hg h1{font-size:42px}
+ #use-cases .inds{grid-template-columns:1fr 1fr}
+ footer .foot{grid-template-columns:1fr}
+ footer .foot>div:first-child{grid-column:auto}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .logos-track{animation:none}
+}
+</style>
