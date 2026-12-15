@@ -1139,6 +1139,60 @@ $("cform").addEventListener("submit",function(e){
   .then(function(){btn.disabled=false});
 });
 </script>
+
+<style>
+/* Editorial case-study layout refresh */
+#case-studies{padding:clamp(64px,8vw,112px) 0!important;background:#F4F6F0!important;color:#1D3028!important}
+#case-studies .head{max-width:820px!important;margin-bottom:42px!important}
+#case-studies .head .eyebrow{color:#52745C!important}
+#case-studies .head h2{font-size:clamp(38px,5.4vw,66px)!important;letter-spacing:-.045em!important;max-width:15ch!important;color:#183D2D!important}
+#case-studies .head .mut{color:#5B7165!important;font-size:17px!important;max-width:62ch!important}
+#case-studies .case-scroll-hint{display:none!important}
+#case-studies .case-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:24px!important;overflow:visible!important;padding:0!important;scroll-snap-type:none!important}
+#case-studies .case-card,
+#case-studies .case-card:nth-child(n){display:flex!important;flex-direction:column!important;min-width:0!important;width:auto!important;max-width:none!important;flex:none!important;height:100%!important;min-height:0!important;overflow:hidden!important;border:1px solid #D8E2D8!important;border-radius:24px!important;background:#fff!important;box-shadow:0 8px 28px rgba(24,61,45,.045)!important;scroll-snap-align:none!important;transition:transform .25s ease,box-shadow .25s ease!important}
+#case-studies .case-card:hover{transform:translateY(-5px)!important;box-shadow:0 22px 48px rgba(24,61,45,.12)!important}
+#case-studies .case-card .case-art{position:relative!important;display:flex!important;flex:0 0 250px!important;width:100%!important;height:250px!important;min-height:250px!important;overflow:hidden!important}
+#case-studies .case-card .case-art:before{opacity:.8}
+#case-studies .case-card .case-art .art-label{left:26px!important;top:24px!important;font-size:10px!important;letter-spacing:.2em!important;font-weight:700!important}
+#case-studies .case-card .case-art .art-title{font-size:clamp(28px,3.5vw,42px)!important;font-weight:500!important;letter-spacing:-.045em!important;text-align:center!important;padding:0 22px!important}
+#case-studies .case-card .case-copy{display:flex!important;flex:1!important;flex-direction:column!important;align-items:flex-start!important;padding:30px 32px 32px!important;background:#fff!important;color:#1D3028!important}
+#case-studies .case-card .case-copy .eyebrow{font-size:10px!important;letter-spacing:.16em!important;color:#66816C!important;font-weight:700!important;margin:0 0 12px!important}
+#case-studies .case-card .case-copy h3{font-size:clamp(25px,2.5vw,34px)!important;line-height:1.14!important;letter-spacing:-.035em!important;font-weight:500!important;color:#183D2D!important;margin:0 0 14px!important}
+#case-studies .case-card .case-copy p:not(.eyebrow){font-size:15px!important;line-height:1.8!important;color:#5B7165!important;margin:0 0 14px!important}
+#case-studies .case-card .case-copy .case-detail{padding:14px 16px!important;margin:4px 0 20px!important;border-left:2px solid #A8C4AA!important;background:#F4F7F2!important;border-radius:0 10px 10px 0!important;font-size:13px!important;color:#617467!important}
+#case-studies .case-card .case-copy .case-detail b{color:#294B35!important}
+#case-studies .case-card .case-tags{display:flex!important;flex-wrap:wrap!important;gap:8px!important;margin-top:auto!important;padding-top:8px!important}
+#case-studies .case-card .case-tags span{display:inline-flex!important;align-items:center!important;border:1px solid #DCE7DD!important;border-radius:999px!important;padding:7px 12px!important;background:#F7F9F5!important;color:#45634C!important;font-size:11px!important;font-weight:600!important}
+#case-studies .case-approach{margin-top:64px!important;padding:clamp(26px,4vw,48px)!important;border:1px solid #D7E2D7!important;border-radius:26px!important;background:linear-gradient(135deg,#E8F0E7,#F8FAF6 65%)!important;color:#1D3028!important}
+#case-studies .approach-intro h3{color:#183D2D!important}
+#case-studies .approach-intro>p:last-child,#case-studies .approach-foot p{color:#5B7165!important}
+#case-studies .approach-steps{border-color:#CBD9CC!important}
+#case-studies .approach-step+.approach-step{border-color:#D5E0D5!important}
+#case-studies .approach-num{border-color:#8AA78D!important;color:#42634A!important}
+#case-studies .approach-step h4{color:#294B35!important}
+#case-studies .approach-step p{color:#617467!important}
+#case-studies .approach-foot b{color:#294B35!important}
+#case-studies .case-note{margin:24px 0 0!important;color:#748278!important;font-size:12px!important;line-height:1.7!important}
+@media(min-width:1000px){
+ #case-studies .case-card:first-child{grid-column:1/-1!important;display:grid!important;grid-template-columns:1.02fr .98fr!important;min-height:390px!important}
+ #case-studies .case-card:first-child .case-art{height:100%!important;min-height:390px!important}
+ #case-studies .case-card:first-child .case-copy{padding:clamp(30px,4vw,54px)!important;justify-content:center!important}
+ #case-studies .case-card:first-child .case-copy h3{font-size:clamp(32px,3.2vw,44px)!important}
+}
+@media(max-width:760px){
+ #case-studies .case-grid{grid-template-columns:1fr!important;gap:18px!important}
+ #case-studies .case-card:first-child{grid-column:auto!important;display:flex!important}
+ #case-studies .case-card .case-art{flex-basis:210px!important;height:210px!important;min-height:210px!important}
+ #case-studies .case-card .case-copy{padding:24px!important}
+ #case-studies .approach-steps{grid-template-columns:1fr!important}
+ #case-studies .approach-step,#case-studies .approach-step+.approach-step{padding:20px 0!important;border-left:0!important;border-top:1px solid #D5E0D5!important}
+ #case-studies .approach-foot{grid-template-columns:1fr!important;gap:10px!important}
+ #case-studies .approach-foot p+p{grid-column:auto!important}
+}
+@media(prefers-reduced-motion:reduce){#case-studies .case-card{transition:none!important}#case-studies .case-card:hover{transform:none!important}}
+</style>
+
 </body>
 </html>
 
