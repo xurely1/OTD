@@ -7,7 +7,7 @@
     if(!saved||saved.analytics!==true||window.__otdGaLoaded)return;
     window.__otdGaLoaded=true;
     window.dataLayer=window.dataLayer||[];
-    window.gtag=window.gtag||function(){dataLayer.push(arguments)};
+    window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};
     gtag('js',new Date());
     gtag('config',GA_ID);
     var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;
