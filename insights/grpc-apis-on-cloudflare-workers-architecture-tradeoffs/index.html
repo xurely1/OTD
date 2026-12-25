@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>gRPC on Cloudflare Workers: what changes for mobile and real-time APIs | OneTeam Digital</title>
+<meta name="description" content="Cloudflare added native gRPC support to Workers with streaming. Learn where it fits, protocol limits, security gaps and how to migrate one API method safely.">
+<meta name="keywords" content="Cloudflare Workers gRPC, gRPC API architecture, bidirectional streaming, edge computing, mobile backend, API modernization, platform engineering">
+<link rel="canonical" href="https://oneteam.digital/insights/grpc-apis-on-cloudflare-workers-architecture-tradeoffs/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="OneTeam Digital"><meta property="og:title" content="gRPC on Cloudflare Workers: what changes for mobile and real-time APIs"><meta property="og:description" content="Cloudflare added native gRPC support to Workers with streaming. Learn where it fits, protocol limits, security gaps and how to migrate one API method safely."><meta property="og:url" content="https://oneteam.digital/insights/grpc-apis-on-cloudflare-workers-architecture-tradeoffs/">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="gRPC on Cloudflare Workers: what changes for mobile and real-time APIs"><meta name="twitter:description" content="Cloudflare added native gRPC support to Workers with streaming. Learn where it fits, protocol limits, security gaps and how to migrate one API method safely.">
+<meta name="theme-color" content="#183D2D"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+<style>
+:root{--ink:#1D3028;--muted:#52695B;--line:#D5E2D8;--surface:#EDF3ED;--dk:#183D2D;--dkm:#D7E7D9;--bg:#F7F8F4}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 Poppins,Arial,sans-serif}a{color:#286343;text-underline-offset:3px}.wrap{max-width:1120px;margin:auto;padding:0 24px}header{border-bottom:1px solid var(--line);padding:20px 0}header .wrap,footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}.logo{font-size:25px;font-weight:700;letter-spacing:.04em;text-decoration:none;color:var(--dk)}.nav{display:flex;gap:22px;flex-wrap:wrap}.nav a,footer a{font-size:14px;text-decoration:none}.hero{background:linear-gradient(125deg,#183D2D,#28583D 72%,#47785A);color:#F6FAF5;padding:70px 0 58px}.hero h1{font-size:clamp(34px,5.5vw,58px);line-height:1.12;letter-spacing:-.035em;max-width:22ch;margin:20px 0;font-weight:650}.hero p{color:#D7E7D9;max-width:76ch}.meta{font-size:13px;letter-spacing:.035em;color:#D7E7D9}.content{max-width:790px;margin:52px auto;padding:0 24px}.content h2{font-size:28px;line-height:1.25;margin:44px 0 14px}.content h3{font-size:19px;margin:26px 0 8px}.content p,.content li{color:#40594A}.content li{margin:9px 0}.content .note{background:#EDF3ED;border-left:4px solid #47785A;padding:16px 20px;border-radius:8px}.cta{margin:48px 0;padding:26px;background:#EDF3ED;border:1px solid var(--line);border-radius:16px}.cta a.button{display:inline-block;background:#183D2D;color:white;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:600}.faq{border-top:1px solid var(--line);padding:14px 0}.faq h3{margin:8px 0}footer{margin-top:50px;background:#183D2D;color:#D7E7D9;padding:28px 0}@media(max-width:650px){.wrap{padding:0 18px}.hero{padding:50px 0}.content{margin:36px auto}.hero h1{font-size:36px}header .wrap,footer .wrap{align-items:flex-start;flex-direction:column}.nav{gap:14px}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"gRPC on Cloudflare Workers: what changes for mobile and real-time APIs","description":"Cloudflare added native gRPC support to Workers with streaming. Learn where it fits, protocol limits, security gaps and how to migrate one API method safely.","datePublished":"2026-12-25","dateModified":"2026-12-25","author":{"@type":"Organization","name":"OneTeam Digital","url":"https://oneteam.digital/"},"publisher":{"@type":"Organization","name":"OneTeam Digital","url":"https://oneteam.digital/"},"mainEntityOfPage":"https://oneteam.digital/insights/grpc-apis-on-cloudflare-workers-architecture-tradeoffs/","keywords":["Cloudflare Workers","gRPC","bidirectional streaming","API architecture","edge computing","platform engineering"]}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JQFGRMNDCF"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-JQFGRMNDCF');</script>
+</head><body>
+<header><div class="wrap"><a class="logo" href="/">OTD</a><nav class="nav"><a href="/#services">Services</a><a href="/#use-cases">Industries</a><a href="/insights/">Insights</a></nav></div></header>
+<section class="hero"><div class="wrap"><p class="meta"><a href="/insights/" style="color:#D7E7D9">← Back to insights</a> · API ARCHITECTURE · PLATFORM ENGINEERING</p><h1>gRPC on Cloudflare Workers: what changes for mobile and real-time APIs</h1><p>Cloudflare's December 23 update lets Workers serve and call gRPC APIs, including streaming. The useful question for engineering leaders is not whether every API should move to the edge, but which integration boundary becomes simpler—and what operational and security responsibilities remain.</p><p class="meta"><time datetime="2026-12-25">25 December 2026</time> · 9 min read · By OneTeam Digital</p></div></section>
+<main class="content"><article>
+<p>Many organisations have mobile apps, web applications, device fleets and internal services that need to exchange structured data continuously. Their APIs often evolve into a mixture of REST endpoints, message queues, WebSockets and gRPC services. Each choice solves a different problem, but every additional runtime and network boundary adds deployment, authentication, observability and on-call work.</p>
+<p>A recent Cloudflare Workers update creates another option. On 23 December 2026, Cloudflare announced that developers can build gRPC APIs directly in a Worker, call existing gRPC services and stream messages in both directions. Native gRPC clients and servers can continue using HTTP/2. Cloudflare says a Worker can implement service methods in its <code>fetch()</code> handler without deploying a Container or configuring Spectrum for that gRPC service.</p>
+<p class="note"><strong>Confirmed capability:</strong> Cloudflare documents support for all four gRPC method types and protocol conversion between native gRPC and gRPC-Web. The architecture patterns and migration advice below are analysis and implementation guidance, not a claim that every workload will benefit or that all protocol limitations disappear.</p>
+<h2>What changed in practical terms?</h2>
+<p>gRPC is a remote procedure call framework commonly used for strongly typed service-to-service communication. A service defines methods and message structures, often in Protocol Buffers, and clients call those methods across a network. It is efficient and supports streaming, but browser environments and edge runtimes have historically required additional protocol handling.</p>
+<p>Cloudflare's implementation translates between native gRPC and gRPC-Web so the Worker can use the Fetch API. A Worker can receive gRPC requests, implement the service, or make calls to an existing native gRPC server. The update supports unary calls (one request and one response), server streaming, client streaming and bidirectional streaming—subject to the transport-specific distinctions in Cloudflare's documentation.</p>
+<p>That creates three useful patterns:</p>
+<ul>
+<li><strong>Edge-facing adapter:</strong> accept a request close to the user, validate identity and route a call to an existing service.</li>
+<li><strong>Incremental service migration:</strong> move one method or a narrow service boundary into a Worker while leaving the rest of the backend in place.</li>
+<li><strong>Streaming interaction:</strong> support telemetry, collaborative updates or command-and-response flows where messages need to move in both directions during one call.</li>
+</ul>
+<h2>Where it may help—and where it may not</h2>
+<h3>Mobile backends without rewriting native clients</h3>
+<p>Cloudflare describes a mobile-backend pattern in which the Worker service is implemented in TypeScript while iOS and Android applications retain their Swift and Kotlin gRPC clients. This can be attractive when a team wants to place a small API surface at the edge without rebuilding its mobile protocol. It is not, by itself, a reason to move business logic out of a stable backend. Keep domain rules and durable workflows where ownership, data access and transaction boundaries are clearest.</p>
+<h3>Real-time device and operational data</h3>
+<p>Streaming can be useful when a device sends telemetry while also receiving commands, or when an operator watches a live event stream and changes the filter without opening a new connection. Bidirectional streaming means each side can send messages without waiting for the other side to finish. That is different from repeatedly polling an endpoint, but it also introduces long-lived connection management, cancellation, backpressure and resource planning.</p>
+<h3>Web applications that need to reach gRPC services</h3>
+<p>Browsers do not speak every native gRPC transport pattern directly. Cloudflare's conversion layer can let a Worker call a gRPC service and return a browser-friendly response such as JSON. This is useful as a compatibility boundary, but it adds another translation layer to test. Teams should decide whether the Worker is a narrow adapter or a new place where application rules accumulate.</p>
+<h2>Understand the protocol matrix before designing around streaming</h2>
+<p>One detail in the documentation matters: support depends on which side is making the call and which transport is used. Native gRPC clients talking to a Worker can use full-duplex streaming. A Worker calling a native gRPC server with outbound conversion can also use full duplex. Direct gRPC-Web or Connect calls over HTTP to a Worker support only half-duplex bidirectional behaviour, and the browser's <code>createGrpcWebTransport()</code> has further restrictions for client and bidirectional streaming.</p>
+<p>In plain terms, using HTTP/2 does not automatically make every browser-to-Worker path fully duplex. If the use case depends on receiving a response before the client has finished sending its request stream, choose a supported transport and prove that behaviour with an end-to-end test. Do not infer support from a local mock.</p>
+<h2>Security deserves an explicit design review</h2>
+<p>Cloudflare's gRPC documentation includes an important warning: Cloudflare Access does not protect proxied gRPC traffic. If a service handles sensitive data, the application must authenticate gRPC requests before exposing them, or use another supported protection model. The network-level convenience of an edge endpoint should not be mistaken for application authorization.</p>
+<p>For a production design, review these controls before exposing a service:</p>
+<ul>
+<li><strong>Identity:</strong> validate tokens, issuer, audience, expiry and intended service scope inside the request path.</li>
+<li><strong>Authorization:</strong> check the caller's permission for each method and resource; authentication alone is not enough.</li>
+<li><strong>Transport and zone configuration:</strong> native gRPC serving requires gRPC to be enabled on the Cloudflare zone and TLS on port 443. If gRPC is not enabled, Cloudflare documents a 403 response before the request reaches the Worker.</li>
+<li><strong>WAF assumptions:</strong> Cloudflare's gRPC connection guidance says WAF inspection is limited to headers during connection setup; managed rules do not inspect the content of a gRPC stream. Do not assume HTTP request-body protections apply to streamed messages.</li>
+<li><strong>Abuse controls:</strong> set message-size limits, deadlines, quotas, concurrency bounds and cancellation behaviour appropriate to the workload.</li>
+<li><strong>Data handling:</strong> minimise sensitive fields in logs and traces, and define retention and access policies for streamed payload metadata.</li>
+</ul>
+<p>These checks should be threat-modelled for the actual application. A public telemetry endpoint, an employee-only administration API and a healthcare workflow have different identity, audit and data-minimisation requirements.</p>
+<h2>A low-risk way to evaluate the capability</h2>
+<ol>
+<li><strong>Choose one bounded method.</strong> Select an API with a clear owner and limited dependencies, such as a read-only status query or a device heartbeat. Avoid starting with payments, patient records or a core transaction.</li>
+<li><strong>Map the existing contract.</strong> Record the protobuf schema, method type, client libraries, authentication assumptions, error codes, deadlines and expected traffic shape.</li>
+<li><strong>Build a compatibility proof.</strong> Test the Worker locally using gRPC-Web as Cloudflare instructs, then deploy to test native gRPC. Validate the exact client transport and full-duplex behaviour required.</li>
+<li><strong>Test failure modes.</strong> Simulate expired credentials, denied permissions, slow consumers, dropped connections, duplicate messages, cancellation, oversized payloads and upstream timeouts.</li>
+<li><strong>Compare operational outcomes.</strong> Measure end-to-end latency, error rate, cold-start or execution behaviour where relevant, cost, deployment complexity and on-call burden against the current service.</li>
+<li><strong>Roll out gradually.</strong> Route a small share of eligible traffic or move one method first. Keep the original service available until telemetry demonstrates that the new path is stable.</li>
+</ol>
+<h2>Trade-offs: fewer components do not mean no architecture</h2>
+<p>Removing a container image or a separate gRPC server can simplify one deployment path. But teams still need service contracts, version compatibility, durable state, observability, access control and clear ownership. A Worker is not automatically the right home for CPU-heavy processing, long-running jobs or workflows that depend on a particular database transaction model. Evaluate runtime limits, supported libraries, request lifetimes and pricing against the actual workload before committing.</p>
+<p>There is also a testing distinction. Cloudflare notes that its local development server runs the <code>fetch()</code> handler but does not perform native gRPC conversion. Local gRPC-Web tests are useful, but native gRPC and full-duplex behaviour must be tested after deployment. Make that a release gate rather than discovering a transport mismatch in production.</p>
+<h2>Questions CTOs and engineering managers should ask</h2>
+<ul>
+<li>Are we solving a latency or deployment problem, or merely adopting a new runtime?</li>
+<li>Which methods genuinely need streaming, and which are simpler as ordinary request-response APIs?</li>
+<li>Can we preserve existing mobile and service clients without creating a second contract?</li>
+<li>Where will authentication, authorization, rate limits and audit evidence be enforced?</li>
+<li>Can our teams diagnose a failed stream across the Worker and upstream service?</li>
+<li>What is the rollback route if the edge path is unavailable or performs worse?</li>
+</ul>
+<h2>Frequently asked questions</h2>
+<div class="faq"><h3>Can Cloudflare Workers now host a gRPC server directly?</h3><p>Yes. Cloudflare's 23 December 2026 changelog says gRPC services can be implemented in a Worker's fetch handler, without a separate Container or Spectrum configuration for that service.</p></div>
+<div class="faq"><h3>Does this support bidirectional streaming?</h3><p>Yes for native gRPC clients connecting to a Worker and for a Worker calling a native gRPC server with outbound conversion. Direct gRPC-Web or Connect browser transports have documented half-duplex or other streaming restrictions.</p></div>
+<div class="faq"><h3>Do existing Swift and Kotlin clients need to be rewritten?</h3><p>Not necessarily. Cloudflare describes a mobile-backend pattern where native iOS and Android gRPC clients continue using their existing protocols while the service is implemented in TypeScript on Workers. Validate compatibility with your client libraries and contract.</p></div>
+<div class="faq"><h3>Does Cloudflare Access secure proxied gRPC traffic?</h3><p>Cloudflare's documentation warns that Access does not protect proxied gRPC traffic. Implement and verify authentication and authorization in the service or use another appropriate security design.</p></div>
+<div class="faq"><h3>Can we validate native gRPC fully in local development?</h3><p>Cloudflare says its local development server does not perform native gRPC conversion. Use gRPC-Web locally, then deploy a test Worker to validate native gRPC and the required streaming behaviour.</p></div>
+<h2>Further reading and sources</h2>
+<ul>
+<li><a href="https://developers.cloudflare.com/changelog/post/2026-12-23-grpc-on-workers/" target="_blank" rel="noopener">Cloudflare Workers changelog — Build and run gRPC APIs directly on Workers (23 December 2026)</a></li>
+<li><a href="https://developers.cloudflare.com/workers/runtime-apis/grpc/" target="_blank" rel="noopener">Cloudflare Workers documentation — gRPC runtime API, protocol matrix and testing</a></li>
+<li><a href="https://developers.cloudflare.com/network/grpc-connections/" target="_blank" rel="noopener">Cloudflare network documentation — gRPC availability, WAF and Access limitations</a></li>
+</ul>
+<div class="cta"><h2>Reviewing an API or platform architecture?</h2><p>OneTeam Digital works with product and engineering teams on API design, application development, cloud platforms and system integration. If you are assessing an edge deployment, modernising an existing service or planning a real-time application, let's discuss the constraints and an appropriate pilot.</p><a class="button" href="https://oneteam.digital/#contact">Discuss your engineering project</a></div>
+</article></main>
+<footer><div class="wrap"><span>© OneTeam Digital</span><nav class="nav"><a href="/">Home</a><a href="/insights/">Insights</a><a href="/privacy-policy/">Privacy</a><a href="/cookie-policy/">Cookies</a></nav></div></footer>
+</body></html>
